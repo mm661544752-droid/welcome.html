@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>تسجيل حساب</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>إنشاء حساب</h1>
+
+<div class="form-box">
+
+    <input
+        type="text"
+        id="name"
+        placeholder="الاسم"
+    >
+
+    <br><br>
+
+    <input
+        type="email"
+        id="email"
+        placeholder="البريد الإلكتروني"
+    >
+
+    <br><br>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="كلمة المرور"
+    >
+
+    <br><br>
+
+    <button onclick="register()">
+        تسجيل
+    </button>
+
+</div>
+
+<script>
+
+function register(){
+
+    let name = document.getElementById("name").value;
+
+    let email = document.getElementById("email").value;
+
+    let password = document.getElementById("password").value;
+
+
+    // حفظ البيانات
+
+    localStorage.setItem("name",name);
+
+    localStorage.setItem("email",email);
+
+    localStorage.setItem("password",password);
+
+
+    alert("تم إنشاء الحساب");
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

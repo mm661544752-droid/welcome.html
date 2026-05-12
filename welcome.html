@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+مرحبا بك
+</title>
+
+<style>
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+}
+
+body{
+
+font-family:Arial;
+
+height:100vh;
+
+overflow:hidden;
+
+}
+
+/* Hero Section */
+
+.hero{
+
+width:100%;
+
+height:100vh;
+
+/* الخلفية */
+
+background-image:url("./electric-cars.png");
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+position:relative;
+
+}
+
+/* طبقة سوداء */
+
+.hero::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(67, 141, 17, 0.5);
+
+}
+
+/* المحتوى */
+
+.content{
+
+position:relative;
+
+z-index:2;
+
+text-align:center;
+
+color:rgb(92, 38, 38);
+
+}
+
+.content h1{
+
+font-size:55px;
+
+margin-bottom:20px;
+
+}
+
+.content p{
+
+font-size:25px;
+
+margin-bottom:30px;
+
+}
+
+.content a{
+
+background:#1e88e5;
+
+padding:15px 35px;
+
+color:white;
+
+text-decoration:none;
+
+font-size:22px;
+
+border-radius:10px;
+
+transition:0.3s;
+
+}
+
+.content a:hover{
+
+background:#1565c0;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Hero -->
+
+<div class="hero">
+
+<div class="content">
+
+<h1>
+مرحبًا بك في التكنولوجيا الحديثة
+</h1>
+
+<p>
+اكتشف أقرب محطات الشحن بسهولة
+</p>
+
+<a href="index.html">
+
+دخول التطبيق
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>محطات الشحن</title>
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css"
+/>
+
+<style>
+
+body{
+
+margin:0;
+
+font-family:Arial;
+
+}
+
+h1{
+
+background:#1e88e5;
+
+color:white;
+
+padding:15px;
+
+text-align:center;
+
+margin:0;
+
+}
+
+.search-box{
+
+padding:15px;
+
+text-align:center;
+
+background:#f4f4f4;
+
+}
+
+.search-box input{
+
+padding:10px;
+
+width:250px;
+
+}
+
+.search-box button{
+
+padding:10px 15px;
+
+margin:5px;
+
+background:#1e88e5;
+
+color:white;
+
+border:none;
+
+border-radius:5px;
+
+cursor:pointer;
+
+}
+
+#map{
+
+height:80vh;
+
+width:100%;
+
+}
+
+#routeInfo{
+
+position:absolute;
+
+bottom:20px;
+
+left:20px;
+
+background:white;
+
+padding:15px;
+
+border-radius:10px;
+
+z-index:1000;
+
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+أماكن محطات الشحن
+</h1>
+<div class="menu">
+
+<a href="register.html">
+تسجيل حساب
+</a>
+
+<a href="profile.html">
+البروفايل
+</a>
+
+<a href="settings.html">
+الإعدادات
+</a>
+
+<a href="support.html">
+خدمة العملاء
+</a>
+
+</div>
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="ابحث عن محطة"
+>
+
+<button onclick="searchStation()">
+بحث
+</button>
+
+<button onclick="findNearestStation()">
+أقرب محطة
+</button>
+
+</div>
+
+<div id="map"></div>
+
+<div id="routeInfo"></div>
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+<script
+src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js">
+</script>
+
+<script>
+
+
+
+// إنشاء الخريطة
+
+var map = L.map('map').setView([30.0444,31.2357],12);
+
+
+
+// شكل الخريطة
+
+L.tileLayer(
+
+'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+
+{
+
+maxZoom:19,
+
+attribution:'© OpenStreetMap'
+
+}
+
+).addTo(map);
+
+
+
+
+// متغيرات
+
+let userLat;
+
+let userLng;
+
+let routingControl;
+
+
+
+
+// المحطات
+
+const stations = [
+
+{
+
+name:"مدينة نصر",
+
+lat:30.0626,
+
+lng:31.2497
+
+},
+
+{
+
+name:"الزمالك",
+
+lat:30.0621,
+
+lng:31.2197
+
+},
+
+{
+
+name:"المعادي",
+
+lat:29.9602,
+
+lng:31.2569
+
+},
+
+{
+
+name:"التجمع",
+
+lat:30.0131,
+
+lng:31.4913
+
+}
+
+];
+
+
+
+
+// عرض المحطات
+
+stations.forEach(function(station){
+
+L.marker([station.lat,station.lng])
+
+.addTo(map)
+
+.bindPopup(station.name);
+
+});
+
+
+
+
+// GPS
+
+navigator.geolocation.getCurrentPosition(
+
+function(position){
+
+userLat = position.coords.latitude;
+
+userLng = position.coords.longitude;
+
+
+L.marker([userLat,userLng])
+
+.addTo(map)
+
+.bindPopup("موقعك الحالي")
+
+.openPopup();
+
+
+map.setView([userLat,userLng],13);
+
+}
+
+);
+
+
+
+
+// البحث
+
+function searchStation(){
+
+
+let input = document
+
+.getElementById("searchInput")
+
+.value
+
+.toLowerCase()
+
+.trim();
+
+
+let found = false;
+
+
+stations.forEach(function(station){
+
+
+if(
+
+station.name
+
+.toLowerCase()
+
+.includes(input)
+
+){
+
+
+found = true;
+
+
+map.setView(
+
+[station.lat,station.lng],
+
+15
+
+);
+
+
+L.popup()
+
+.setLatLng([
+
+station.lat,
+
+station.lng
+
+])
+
+.setContent(station.name)
+
+.openOn(map);
+
+}
+
+});
+
+
+if(!found){
+
+alert("المحطة غير موجودة");
+
+}
+
+}
+
+
+
+
+// أقرب محطة
+
+function findNearestStation(){
+
+
+let nearestStation = null;
+
+let shortestDistance = Infinity;
+
+
+stations.forEach(function(station){
+
+
+let distance = map.distance(
+
+[userLat,userLng],
+
+[station.lat,station.lng]
+
+);
+
+
+if(distance < shortestDistance){
+
+shortestDistance = distance;
+
+nearestStation = station;
+
+}
+
+});
+
+
+if(nearestStation){
+
+drawRoute(
+
+nearestStation.lat,
+
+nearestStation.lng
+
+);
+
+}
+
+}
+
+
+
+
+// رسم الطريق
+
+function drawRoute(lat,lng){
+
+
+if(routingControl){
+
+map.removeControl(routingControl);
+
+}
+
+
+routingControl = L.Routing.control({
+
+waypoints:[
+
+L.latLng(userLat,userLng),
+
+L.latLng(lat,lng)
+
+],
+
+routeWhileDragging:false
+
+}).addTo(map);
+
+
+
+
+routingControl.on(
+
+'routesfound',
+
+function(e){
+
+
+let route = e.routes[0];
+
+
+
+let distance = (
+
+route.summary.totalDistance / 1000
+
+).toFixed(2);
+
+
+
+let time = (
+
+route.summary.totalTime / 60
+
+).toFixed(0);
+
+
+
+document.getElementById(
+
+"routeInfo"
+
+).innerHTML =
+
+`
+<b>المسافة:</b> ${distance} كم
+<br>
+<b>مدة الوصول:</b> ${time} دقيقة
+`;
+
+}
+
+);
+
+}
+
+
+
+</script>
+
+</body>
+
+</html>
